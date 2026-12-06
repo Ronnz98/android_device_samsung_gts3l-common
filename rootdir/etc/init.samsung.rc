@@ -200,6 +200,10 @@ on init
     # that they can be chown'd to system:system later on boot
     write /sys/class/leds/vibrator/trigger "transient"
 
+    # Allow system_server to manage app cgroups on legacy 3.18 kernel
+    chown system system /dev/cpuacct
+    chmod 0775 /dev/cpuacct
+
 # Indicate to fw loaders that the relevant mounts are up.
 on firmware_mounts_complete
     rm /dev/.booting
