@@ -18,6 +18,9 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_n.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 
+# Avoid APEX compression on legacy loop/dm-verity implementation
+PRODUCT_COMPRESSED_APEX := false
+
 # Get non-open-source specific aspects
 $(call inherit-product-if-exists, vendor/samsung/gts3l-common/gts3l-common-vendor.mk)
 
@@ -41,6 +44,13 @@ PRODUCT_CHARACTERISTICS := tablet
 
 # Exclude AudioFX
 TARGET_EXCLUDES_AUDIOFX := true
+
+# Retain required firmware mount directories in the read-only Vendor image
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/firmware-mountpoint:$(TARGET_COPY_OUT_VENDOR)/dsp/.mountpoint \
+    $(LOCAL_PATH)/configs/firmware-mountpoint:$(TARGET_COPY_OUT_VENDOR)/firmware_mnt/.mountpoint \
+    $(LOCAL_PATH)/configs/firmware-mountpoint:$(TARGET_COPY_OUT_VENDOR)/firmware-modem/.mountpoint
+
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -82,7 +92,7 @@ PRODUCT_COPY_FILES += \
 
 # ANT+
 PRODUCT_PACKAGES += \
-    AntHalService
+    AntHalService-Soong
 
 # Audio
 PRODUCT_PACKAGES += \
@@ -104,7 +114,6 @@ PRODUCT_PACKAGES += \
     libvolumelistener \
     tinymix \
     libaudioprimary_shim \
-    libstdc++_vendor \
     AudioRotationMonitor \
     set-audio-rotation \
     SamsungDAP
@@ -160,7 +169,7 @@ PRODUCT_PACKAGES += \
     android.hardware.memtrack@1.0-service \
     vendor.display.config@2.0 \
     gralloc.msm8996 \
-    hwcomposer.msm8996 \
+    hwcomposer.qcom \
     memtrack.msm8996 \
     libdisplayconfig \
     libqdMetaData \
@@ -183,10 +192,6 @@ PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey \
     android.hardware.drm@1.0.vendor \
     android.hardware.drm@1.1.vendor
-
-# FastCharge
-PRODUCT_PACKAGES += \
-    vendor.lineage.fastcharge@1.0-service.samsung
 
 # Fingerprint
 PRODUCT_PACKAGES += \
@@ -261,7 +266,7 @@ PRODUCT_PACKAGES += \
 
 # LiveDisplay
 PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay@2.0-service.samsung-qcom
+    vendor.lineage.livedisplay-service.samsung-qcom
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -294,6 +299,7 @@ PRODUCT_PACKAGES += \
     libOmxQcelp13Enc \
     libOmxVdec \
     libOmxVenc \
+    libmm-omxcore \
     libstagefrighthw
 
 # Power
