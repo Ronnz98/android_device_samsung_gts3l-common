@@ -56,7 +56,6 @@ bluetooth.profile.sap.server.enabled?=true
 
 # BPF
 ro.kernel.ebpf.supported=false
-bpf.progs_loaded=1
 
 # Camera
 camera.disable_zsl_mode=1
@@ -138,8 +137,10 @@ vendor.usb.controller=6a00000.dwc3
 wifi.interface=wlan0
 
 # WFD
-persist.debug.wfd.enable=1
+persist.debug.wfd.enable=0
 persist.sys.wfd.virtual=0
 
 # Zygote
 zygote.critical_window.minute=10
+
+ro.apexd.legacy_loop_io=true
