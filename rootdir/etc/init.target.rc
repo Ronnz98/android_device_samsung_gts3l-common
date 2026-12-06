@@ -54,6 +54,10 @@ on fs
 on init
     write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
 
+on post-fs
+    mkdir /cache/gts3l-metadata 0770 system system
+    mount none /cache/gts3l-metadata /metadata bind rec
+
 on post-fs-data
     mkdir /data/tombstones 0771 system system
     mkdir /tombstones/modem 0771 system system
