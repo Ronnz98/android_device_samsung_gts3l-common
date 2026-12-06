@@ -91,6 +91,9 @@ BOARD_HAS_QCA_BT_ROME := true
 BOARD_HAVE_BLUETOOTH_QCOM := true
 QCOM_BT_USE_BTNV := true
 
+# It also predates set_event_callback and later output-stream callbacks.
+$(call soong_config_set_bool,android_hardware_audio,legacy_output_stream_v9,true)
+
 # Camera
 BOARD_QTI_CAMERA_32BIT_ONLY := true
 TARGET_PROCESS_SDK_VERSION_OVERRIDE += \
