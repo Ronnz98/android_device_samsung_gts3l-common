@@ -1335,8 +1335,14 @@
     </path>
 
     <path name="voice-call">
-        <ctl name="SLIM_0_RX_Voice Mixer CSVoice" value="1" />
+        <ctl name="PRI_TDM_RX_0_Voice Mixer CSVoice" value="1" />
+        <ctl name="PRI_TDM_RX_0_Voice Mixer VoiceMMode1" value="1" />
         <ctl name="Voice_Tx Mixer SLIM_0_TX_Voice" value="1" />
+        <ctl name="VoiceMMode1_Tx Mixer SLIM_0_TX_MMode1" value="1" />
+    </path>
+
+    <path name="voice-call speaker">
+        <path name="voice-call" />
     </path>
 
     <path name="voice-call hdmi">
@@ -1395,7 +1401,7 @@
     </path>
 
     <path name="voip-call">
-        <ctl name="SLIM_0_RX_Voice Mixer Voip" value="1" />
+        <ctl name="PRI_TDM_RX_0_Voice Mixer Voip" value="1" />
         <ctl name="Voip_Tx Mixer SLIM_0_TX_Voip" value="1" />
     </path>
 
@@ -2219,21 +2225,15 @@
     <!-- Voice call Scenario -->
     <!-- RX part -->
     <path name="voice-call-handset">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voice-call-handset-extra-vol">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voice-call-handset-hac">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voice-call-speaker">
@@ -2257,9 +2257,7 @@
     </path>
 
     <path name="voice-call-handset-emergency">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voice-call-speaker-emergency">
@@ -3207,9 +3205,7 @@
     <!-- VoIP Scenario -->
     <!-- RX part -->
     <path name="voip-handset-comm">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voip-speaker-comm">
@@ -3225,9 +3221,7 @@
     </path>
 
     <path name="voip-handset-others">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voip-speaker-others">
@@ -3243,9 +3237,7 @@
     </path>
 
     <path name="voip-handset-chaton">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voip-speaker-chaton">
@@ -3261,21 +3253,15 @@
     </path>
 
     <path name="voip-handset-carrier">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voip-handset-carrier-extra-vol">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voip-handset-carrier-hac">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voip-speaker-carrier">
@@ -3295,21 +3281,15 @@
     </path>
 
     <path name="voip-handset-carrier-evs">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voip-handset-carrier-extra-vol-evs">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voip-handset-carrier-hac-evs">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voip-speaker-carrier-evs">
@@ -3329,9 +3309,7 @@
     </path>
 
     <path name="voip-handset-fmc">
-        <path name="rcv" />
-        <ctl name="EAR PA Gain" value="G_6_DB" />
-        <ctl name="RX0 Digital Volume" value="84" />
+        <path name="dual-spk" />
     </path>
 
     <path name="voip-speaker-fmc">
