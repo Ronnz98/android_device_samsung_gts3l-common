@@ -206,6 +206,9 @@ on early-fs
     chown system net_bt_admin /dev/tzic
     chmod 0660 /dev/tzic
 
+on post-fs-data
+    restorecon_recursive /data/media
+
 on boot
     # IPsec SA default expiration length
     write /proc/sys/net/core/xfrm_acq_expires 3600
