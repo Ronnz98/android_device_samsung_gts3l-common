@@ -400,7 +400,8 @@ PRODUCT_PACKAGES += \
 
 # USB
 PRODUCT_PACKAGES += \
-    android.hardware.usb-service.samsung
+    android.hardware.usb-service.samsung \
+    android.hardware.usb.gadget@1.1-service
 
 # Vibrator
 PRODUCT_PACKAGES += \
