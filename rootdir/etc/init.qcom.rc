@@ -27,7 +27,7 @@
 
 import /vendor/etc/init/hw/init.qcom.power.rc
 import /vendor/etc/init/hw/init.qcom.usb.rc
-import /vendor/etc/init/hw/init.usb.configfs.rc
+import /vendor/etc/init/hw/init.usb.configfs.gts3l.rc
 import /vendor/etc/init/hw/init.target.rc
 
 on early-init
@@ -58,6 +58,13 @@ on init
 
 on post-fs
     chmod 0755 /sys/kernel/debug/tracing
+
+    symlink /vendor/dsp /dsp
+    symlink /vendor/firmware-modem /firmware-modem
+    symlink /vendor/firmware_mnt /firmware
+    symlink /mnt/vendor/persist /persist
+
+    symlink /vendor/lib/modules /system/lib/modules
 
 on early-boot
     # set RLIMIT_MEMLOCK to 64MB
