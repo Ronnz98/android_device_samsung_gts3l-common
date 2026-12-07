@@ -21,6 +21,10 @@ BOARD_VENDOR := samsung
 
 COMMON_PATH := device/samsung/gts3l-common
 
+SYSTEM_KERNEL_MODULES := $(wildcard $(KERNEL_MODULES_OUT)/*.ko)
+
+BOARD_EXT4_SHARE_DUP_BLOCKS := false
+
 # Include path
 TARGET_SPECIFIC_HEADER_PATH := $(COMMON_PATH)/include
 
@@ -152,11 +156,6 @@ BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 26226965504
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
-BOARD_ROOT_EXTRA_SYMLINKS := \
-    /vendor/dsp:/dsp \
-    /vendor/firmware-modem:/firmware-modem \
-    /vendor/firmware_mnt:/firmware \
-    /mnt/vendor/persist:/persist
 
 # Root
 BOARD_ROOT_EXTRA_FOLDERS := efs metadata
