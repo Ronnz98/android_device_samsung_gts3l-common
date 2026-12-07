@@ -1,0 +1,1 @@
+allow platform_app proc_version:file r_file_perms;
