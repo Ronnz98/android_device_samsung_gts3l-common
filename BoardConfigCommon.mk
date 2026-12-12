@@ -21,7 +21,7 @@ BOARD_VENDOR := samsung
 
 COMMON_PATH := device/samsung/gts3l-common
 
-SYSTEM_KERNEL_MODULES := $(wildcard $(KERNEL_MODULES_OUT)/*.ko)
+# SYSTEM_KERNEL_MODULES := $(wildcard $(KERNEL_MODULES_OUT)/*.ko)
 
 BOARD_EXT4_SHARE_DUP_BLOCKS := false
 
